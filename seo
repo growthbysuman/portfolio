@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <meta name="description" content="Personal Portfolio Website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5', // Indigo 600
+                        secondary: '#1e293b', // Slate 800
+                        accent: '#818cf8', // Indigo 400
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(180deg, rgba(79, 70, 229, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: blob-bounce 10s infinite ease-in-out;
+        }
+        
+        @keyframes blob-bounce {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-700">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl font-bold tracking-tighter text-slate-900">Dev<span class="text-primary">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-slate-600 hover:text-primary transition-colors font-medium">About</a>
+                    <a href="#projects" class="text-slate-600 hover:text-primary transition-colors font-medium">Projects</a>
+                    <a href="#skills" class="text-slate-600 hover:text-primary transition-colors font-medium">Skills</a>
+                    <a href="#contact" class="px-4 py-2 text-white bg-primary rounded-full hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30 font-medium">Contact Me</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-primary focus:outline-none p-2">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 shadow-lg">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">About</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Projects</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-slate-600 hover:text-primary hover:bg-slate-50">Skills</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-indigo-50 mt-4">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Decor Blob -->
+        <div class="blob top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="blob bottom-0 right-0 translate-x-1/3 translate-y-1/3 animation-delay-2000"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="fade-in-up">
+                    <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-6">Available for Work</span>
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight text-slate-900 mb-6">
+                        Hi, I'm <span class="gradient-text">Alex</span>.<br>
+                        I build digital products.
+                    </h1>
+                    <p class="text-xl text-slate-600 mb-10 leading-relaxed">
+                        A passionate Full Stack Developer tailored to building web applications that are fast, accessible, and visually stunning.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#projects" class="px-8 py-3.5 rounded-full bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5">
+                            View Work
+                        </a>
+                        <a href="#contact" class="px-8 py-3.5 rounded-full bg-white text-slate-900 border border-slate-200 font-semibold hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm hover:shadow-md">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Tech Stack</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Tools and technologies I use to bring ideas to life.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-code text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg">Frontend</h3>
+                    <p class="text-sm text-slate-500 mt-2">HTML, CSS, React, Tailwind, JavaScript</p>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-database text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg">Backend</h3>
+                    <p class="text-sm text-slate-500 mt-2">Node.js, Python, PostgreSQL, Firebase</p>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-pen-nib text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg">Design</h3>
+                    <p class="text-sm text-slate-500 mt-2">Figma, Adobe XD, UI/UX Principles</p>
+                </div>
+
+                 <!-- Skill Card 4 -->
+                 <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-100 hover:shadow-lg transition-all group">
+                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                        <i class="ph ph-wrench text-3xl text-orange-600"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-900 text-lg">Tools</h3>
+                    <p class="text-sm text-slate-500 mt-2">Git, VS Code, Docker, AWS</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Featured Projects</h2>
+                    <p class="text-slate-600">A selection of my recent work.</p>
+                </div>
+                <a href="#" class="hidden md:flex items-center text-primary font-semibold hover:text-indigo-700 mt-4 md:mt-0">
+                    View all works <i class="ph ph-arrow-right ml-2"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <!-- Placeholder for Project Image -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white/90">
+                            <i class="ph ph-shopping-cart text-5xl"></i>
+                        </div>
+                        <!-- Overlay -->
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-4">
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100" title="View Code"><i class="ph ph-github-logo text-xl"></i></button>
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100" title="Live Demo"><i class="ph ph-arrow-square-out text-xl"></i></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold tracking-wider text-indigo-600 uppercase mb-2 block">E-Commerce</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">ShopMaster Pro</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">
+                            A full-featured e-commerce platform built with React and Node.js. Includes cart functionality, payment gateway integration, and a custom admin dashboard.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">React</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">Node.js</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-white/90">
+                            <i class="ph ph-kanban text-5xl"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-4">
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100"><i class="ph ph-github-logo text-xl"></i></button>
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100"><i class="ph ph-arrow-square-out text-xl"></i></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold tracking-wider text-emerald-600 uppercase mb-2 block">Productivity</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">TaskFlow App</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">
+                            A drag-and-drop project management tool similar to Trello. Features real-time updates using WebSockets and team collaboration capabilities.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">Vue.js</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">Firebase</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center text-white/90">
+                            <i class="ph ph-cloud-sun text-5xl"></i>
+                        </div>
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-4">
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100"><i class="ph ph-github-logo text-xl"></i></button>
+                            <button class="p-2 bg-white rounded-full text-slate-900 hover:bg-slate-100"><i class="ph ph-arrow-square-out text-xl"></i></button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold tracking-wider text-purple-600 uppercase mb-2 block">API Integration</span>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2">WeatherDash</h3>
+                        <p class="text-slate-600 text-sm mb-4 line-clamp-3">
+                            A sleek weather dashboard that visualizes forecast data. Uses the OpenWeatherMap API and Chart.js for beautiful data representation.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">JavaScript</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">API</span>
+                            <span class="px-2 py-1 bg-slate-100 text-slate-600 text-xs rounded-md">Chart.js</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center md:hidden">
+                <a href="#" class="text-primary font-semibold hover:text-indigo-700">
+                    View all works <i class="ph ph-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 shadow-2xl overflow-hidden relative">
+                <!-- Background decorative elements -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-pink-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 translate-y-1/2 -translate-x-1/2"></div>
+
+                <div class="relative z-10 text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to start a project?</h2>
+                    <p class="text-slate-300 mb-10 text-lg max-w-xl mx-auto">
+                        I'm currently looking for new opportunities. Whether you have a question or just want to say hi, my inbox is always open!
+                    </p>
+                    
+                    <a href="mailto:hello@example.com" class="inline-flex items-center justify-center px-8 py-4 text-base font-bold leading-6 text-indigo-600 bg-white border border-transparent rounded-full hover:bg-indigo-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-600 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                        <i class="ph ph-envelope-simple text-xl mr-2"></i>
+                        Say Hello
+                    </a>
+
+                    <div class="mt-12 flex justify-center space-x-6">
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="ph ph-github-logo text-3xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="ph ph-linkedin-logo text-3xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="ph ph-twitter-logo text-3xl"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="ph ph-instagram-logo text-3xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white py-8 border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">
+                &copy; <span id="year"></span> Alex Developer. Built with <i class="ph ph-heart text-red-500 inline-block align-middle"></i> and Coffee.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll for Anchor Links (fallback for older browsers)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.add('hidden'); // Close mobile menu on click
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
